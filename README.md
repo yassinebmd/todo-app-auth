@@ -1,122 +1,124 @@
-todo-app-auth
-A full‑stack TODO application with authentication built using Next.js, Express, Prisma, and MySQL.
+# 📝 todo-app-auth
 
-Table of Contents
-Features
-Tech Stack
-Folder Structure
-Getting Started
-Prerequisites
-Setup
-Environment Variables
-Database Setup & Migrations
-Running the App
-API Endpoints
-Authentication Flow
-Model Schema
-Potential Improvements
-License
-Features
-User registration and login (with JWT or session-based auth)
-Create, read, update, delete (CRUD) todos for authenticated users
-Secure APIs behind authentication
-Next.js as frontend and Express as API backend
-Prisma as ORM, MySQL as DB
-Tech Stack
-| Layer | Technology | |-------|-------------| | Frontend | Next.js | | Backend | Express.js | | ORM / DB | Prisma + MySQL | | Authentication | JWT / sessions / password hashing | | Environment & Config | dotenv / env vars |
+A full‑stack TODO application with authentication, built using **Next.js**, **Express**, **Prisma**, and **MySQL**.
 
-Folder Structure
-/backend ├─ prisma/ │ └─ schema.prisma ├─ src/ │ ├─ controllers/ │ ├─ middlewares/ │ ├─ routes/ │ ├─ utils/ │ └─ app.ts (or index.ts) /frontend ├─ pages/ ├─ components/ ├─ styles/ └─ utils/ .env.example README.md
+---
 
-bash Code kopieren
+## 📚 Table of Contents
 
-Getting Started
-Prerequisites
-Node.js (>= 14)
-MySQL database (or MariaDB)
-Yarn or npm
-Setup
-Clone the repository:
+- [Features](#features)  
+- [Tech Stack](#tech-stack)  
+- [Folder Structure](#folder-structure)  
+- [Getting Started](#getting-started)  
+  - [Prerequisites](#prerequisites)  
+  - [Setup](#setup)  
+  - [Environment Variables](#environment-variables)  
+  - [Database Setup & Migrations](#database-setup--migrations)  
+  - [Running the App](#running-the-app)  
+- [API Endpoints](#api-endpoints)  
+- [Authentication Flow](#authentication-flow)  
+- [Model Schema](#model-schema)  
+- [Potential Improvements](#potential-improvements)  
+- [License](#license)
 
+---
+
+## ✅ Features
+
+- 🔐 User registration and login (JWT or session-based)
+- 📋 CRUD for todos (Create, Read, Update, Delete)
+- 🛡️ Protected API routes
+- ⚡ Next.js frontend + Express backend
+- 🧩 Prisma ORM with MySQL database
+
+---
+
+## 🛠 Tech Stack
+
+| Layer         | Technology                    |
+|--------------|-------------------------------|
+| Frontend      | Next.js                       |
+| Backend       | Express.js                    |
+| ORM / DB      | Prisma + MySQL                |
+| Authentication| JWT / Session / bcrypt        |
+| Config        | dotenv / Environment Variables|
+
+---
+
+## 🗂 Folder Structure
+
+todo-app-auth/
+├── backend/
+│ ├── prisma/
+│ │ └── schema.prisma
+│ └── src/
+│ ├── controllers/
+│ ├── middlewares/
+│ ├── routes/
+│ ├── utils/
+│ └── app.ts
+├── frontend/
+│ ├── pages/
+│ ├── components/
+│ ├── styles/
+│ └── utils/
+├── .env.example
+└── README.md
+
+## 🚀 Getting Started
+
+### ✅ Prerequisites
+
+- Node.js (v14 or higher)
+- MySQL or MariaDB
+- npm or yarn
+
+### 🔧 Setup
+
+Clone the repo and navigate to the root folder:
+
+```bash
 git clone https://github.com/yassinebmd/todo-app-auth.git
 cd todo-app-auth
-Environment Variables
-Create a .env file (or .env.local) in the root or in backend, depending on your setup. Use .env.example as a reference. Typical variables:env
 
-# For backend / Prisma
-DATABASE_URL="mysql://ROOT:PASSWORD@HOST:PORT/DATABASE_NAME"
+🔐 Environment Variables
 
-# JWT or session secret
-JWT_SECRET="your_jwt_secret_here"
+# Backend
+DATABASE_URL="mysql://USER:PASSWORD@HOST:PORT/DATABASE_NAME"
+JWT_SECRET="your_jwt_secret"
 
-Database Setup & Migrations
-In the backend folder:
+🧱 Database Setup & Migrations
 
-bash
+Navigate to the backend folder:
+
 cd backend
 npx prisma migrate dev --name init
 npx prisma generate
-This will create the migrations and generate Prisma client.
 
-You can also use prisma db push if you prefer not to use migrations (for dev), but migrations are recommended.
+🏃 Running the App
 
-Running the App
-Open two terminal windows (or use a tool like concurrently).
+Start backend and frontend in separate terminals.
 
-Backend
-
-bash
+Backend (Express):
 cd backend
 npm install
 npm run dev
-(or yarn dev)
-This should start Express on a port (e.g. 4000).
 
-Frontend
-
-bash
+Frontend (Next.js):
 cd frontend
 npm install
 npm run dev
-This should start Next.js on port (e.g. 3000).
 
-Make sure the frontend is configured to call the backend API (via NEXT_PUBLIC_API_BASE_URL or proxy).
+🔒 Authentication Flow
 
-API Endpoints
-Here’s a sample of endpoints you might have:
+User registers with email and password
 
-Route	Method	Description	Auth required
-/api/auth/register	POST	Register a new user	No
-/api/auth/login	POST	Log in user, return token / session	No
-/api/auth/logout	POST	Log out / clear session	Yes
-/api/todos	GET	List all todos of the user	Yes
-/api/todos	POST	Create a new todo	Yes
-/api/todos/:id	GET	Get a specific todo	Yes
-/api/todos/:id	PUT / PATCH	Update a todo	Yes
-/api/todos/:id	DELETE	Delete a todo	Yes
+Password is hashed (e.g. with bcrypt)
 
-You can adjust based on your controllers and route setup.
+Server issues JWT or sets secure session
 
-Authentication Flow
-User registers with email & password
+Token/session is stored client-side
 
-Password is hashed (e.g. using bcrypt)
+Protected API calls include the token
 
-User logs in, server verifies credentials
-
-Server issues a JWT (or sets session cookie)
-
-Frontend stores token (in memory, cookie, or localStorage)
-
-Frontend includes token in Authorization header (e.g. Bearer TOKEN) for protected API calls
-
-Backend middleware checks token / session and attaches user to req.user
-
-APIs validate req.user before handling request
-
-Potential Improvements
-Add role-based permissions / admin
-
-Use refresh tokens and access token expiry
-
-Use HTTPS, cookies with httpOnly, security headers
+Middleware verifies auth before route access
